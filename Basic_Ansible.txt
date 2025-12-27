@@ -1,0 +1,34 @@
+inventory/ - List of your servers
+group_vars/ - Variables for groups of servers
+host_vars/ - Variables for specific servers
+roles/ - Reusable Ansible code (later)
+playbooks/ - Your automation scripts
+
+# Basic commands to consider learning:
+
+uptime
+cat /proc/loadavg
+uname -r
+ansible -i inventory/hosts.ini all -m shell -a "du -sh /var/log"
+ansible -i inventory/hosts.ini all -m shell -a "free -m"
+ansible -i inventory/hosts.ini all -m shell -a "lscpu | grep -E 'CPU|Model name'"
+
+ansible -i inventory/hosts.ini all -m shell -a "grep 'Failed password' /var/log/auth.log | tail -10" --become
+
+ansible -i inventory/hosts.ini all -m shell -a "ufw status" --become
+
+
+Package Management
+-> installing package: ansible -i ./inventory all -m apt -a "name=htop state=present update_cache=yes" --become
+-> checking if package exits:  ansible -i ./inventory all -m shell -a "dpkg -l | grep htop"
+-> removing a package ansible -i ./inventory all -m apt -a "name=htop state=absent" --become
+
+File Management.
+-> coping file from local to server.
+
+ansible -i ./inventory all -m copy -a "src=/tmp/local.txt dest=/tmp/remote.txt"
+
+-> Reading file content
+ansible -i ./inventory node1 -m shell -a "cat /tmp/remote.txt"
+
+

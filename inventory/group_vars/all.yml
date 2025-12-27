@@ -1,0 +1,33 @@
+---
+company_name: "OmkarCoder"
+deploy_environment: "Development"
+timezone: "America/New_York"
+server_role: "Application Server"
+server_id: "node1-dev-001"
+is_master: false
+max_connections: 100
+app_name: "WebApp"
+app_version: "1.0.0"
+app_port: 8080
+app_directory: "/var/www/webapp"
+web_server: "nginx"
+document_root: "/var/www/webapp/public"
+ssh_port: 22
+disable_root_login: true
+password_authentication: false
+enable_monitoring: true
+monitoring_interval: 60
+health_check_enabled: true
+backup_enabled: true
+backup_hour: 2
+backup_retention_days: 7
+backup_priority: "medium"
+backup_to_s3: false
+common_packages:
+  - git
+  - vim
+  - htop
+web_packages:
+  - nginx
+  - php-fpm
+custom_setting: "This is a custom setting for all hosts"

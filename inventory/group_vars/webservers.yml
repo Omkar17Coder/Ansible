@@ -1,0 +1,55 @@
+---
+# Variables specific to [webservers] group
+
+
+app_name: "webapp"
+app_version: "1.0.0"
+app_port: 80
+app_user: "webapp"
+app_group: "webapp"
+app_directory: "/opt/{{ app_name }}"
+
+# Web server settings
+web_server: "apache2"  
+document_root: "/var/www/html"
+max_upload_size: "50M"
+max_connections: 150
+
+# SSL/TLS settings
+ssl_enabled: yes
+ssl_certificate_path: "/etc/ssl/certs"
+ssl_key_path: "/etc/ssl/private"
+
+# Web server packages
+web_packages:
+  - apache2
+  - php
+  - php-mysql
+  - php-curl
+  - php-xml
+  - libapache2-mod-php
+
+# Database connection (for web servers)
+db_host: "localhost"
+db_port: 3306
+db_name: "webapp_db"
+db_user: "webapp_user"
+
+php_memory_limit: "256M"
+php_max_execution_time: 300
+php_upload_max_filesize: "50M"
+
+allowed_ports:
+  - 22   # SSH
+  - 80   # HTTP
+  - 443  # HTTPS
+
+health_check_enabled: yes
+health_check_url: "http://localhost/health"
+health_check_interval: 30
+
+
+backup_directories:
+  - "{{ document_root }}"
+  - "{{ app_directory }}"
+  - "/etc/apache2"

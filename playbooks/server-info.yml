@@ -1,0 +1,76 @@
+---
+- name: Display Server Information Using Variables
+  hosts: all
+  become: yes
+  gather_facts: yes
+  
+  tasks:
+    - name: Display company and environment info
+      debug:
+        msg:
+          - "========================================="
+          - "Company: {{ company_name }}"
+          - "Environment: {{ deploy_environment }}"
+          - "Timezone: {{ timezone }}"
+          - "========================================="
+    
+    - name: Display server-specific information
+      debug:
+        msg:
+          - "Server: {{ ansible_hostname }}"
+          - "IP Address: {{ ansible_default_ipv4.address }}"
+          - "Role: {{ server_role }}"
+          - "Server ID: {{ server_id }}"
+          - "Is Master: {{ is_master }}"
+          - "Max Connections: {{ max_connections }}"
+    
+    - name: Display application settings (only for webservers)
+      debug:
+        msg:
+          - "Application: {{ app_name }} v{{ app_version }}"
+          - "App Port: {{ app_port }}"
+          - "App Directory: {{ app_directory }}"
+          - "Web Server: {{ web_server }}"
+          - "Document Root: {{ document_root }}"
+      when: "'webservers' in group_names"
+    
+    - name: Display security settings
+      debug:
+        msg:
+          - "SSH Port: {{ ssh_port }}"
+          - "Root Login Disabled: {{ disable_root_login }}"
+          - "Password Auth Disabled: {{ password_authentication }}"
+    
+    - name: Display monitoring settings
+      debug:
+        msg:
+          - "Monitoring Enabled: {{ enable_monitoring }}"
+          - "Check Interval: {{ monitoring_interval }} seconds"
+          - "Health Check: {{ health_check_enabled }}"
+      when: "'webservers' in group_names"
+    
+    - name: Display backup settings
+      debug:
+        msg:
+          - "Backup Enabled: {{ backup_enabled }}"
+          - "Backup Hour: {{ backup_hour }}:00"
+          - "Retention: {{ backup_retention_days }} days"
+          - "Priority: {{ backup_priority }}"
+          - "S3 Backup: {{ backup_to_s3 }}"
+    
+    - name: Show which packages should be installed
+      debug:
+        msg:
+          - "Common packages for all servers:"
+          - "{{ common_packages }}"
+    
+    - name: Show web-specific packages (only for webservers)
+      debug:
+        msg:
+          - "Web server packages:"
+          - "{{ web_packages }}"
+      when: "'webservers' in group_names"
+    
+    - name: Show custom host-specific setting
+      debug:
+        msg: "Custom setting for this host: {{ custom_setting }}"

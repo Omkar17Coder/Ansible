@@ -1,0 +1,19 @@
+Variables Hierarchy:
+
+group_vars/all.yml -> applies to all the server [lowest priority]
+group_vars/webserver.yml applied to [webserver] group.
+host_vars/node1.yml -> applied to host1 highest priority.
+
+ansible-playbook -i inventory/hosts.ini playbooks/server-info-with-vars.yml
+
+ansible-playbook -i ./inventory/ ./playbooks/server-info.yml --limit node1 > PlaybookOutputs/node1.txt
+
+here we wanted to restrict to only node-1
+ansible-playbook -i ./inventory/ ./playbooks/server-info.yml --limit node1 > PlaybookOutputs/node1.txt
+
+inventory/ - List of your servers
+group_vars/ - Variables for groups of servers
+host_vars/ - Variables for specific servers
+
+the group_vars and host_vars folders should be present inside the inventory folder compulsory.
+

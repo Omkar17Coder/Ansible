@@ -1,0 +1,15 @@
+---
+
+
+server_role: "secondary"
+server_id: 2
+is_master: no
+
+
+max_connections: 100
+
+backup_priority: "medium"
+backup_to_s3: no
+
+# Custom settings
+custom_setting: "node2-specific-value"

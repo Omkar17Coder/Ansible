@@ -1,0 +1,15 @@
+---
+# Variables specific ONLY to node1
+
+server_role: "primary"
+company_name: "chutulu"
+server_id: 1
+is_master: yes
+
+max_connections: 200
+
+backup_priority: "high"
+backup_to_s3: yes
+
+
+custom_setting: "node1-specific-value"

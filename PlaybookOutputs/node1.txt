@@ -1,0 +1,104 @@
+
+PLAY [Display Server Information Using Variables] ******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+
+TASK [Display company and environment info] ************************************
+ok: [node1] => {
+    "msg": [
+        "=========================================",
+        "Company: chutulu",
+        "Environment: []",
+        "Timezone: America/New_York",
+        "========================================="
+    ]
+}
+
+TASK [Display server-specific information] *************************************
+ok: [node1] => {
+    "msg": [
+        "Server: ip-10-0-0-10",
+        "IP Address: 10.0.0.10",
+        "Role: primary",
+        "Server ID: 1",
+        "Is Master: True",
+        "Max Connections: 200"
+    ]
+}
+
+TASK [Display application settings (only for webservers)] **********************
+ok: [node1] => {
+    "msg": [
+        "Application: webapp v1.0.0",
+        "App Port: 80",
+        "App Directory: /opt/webapp",
+        "Web Server: apache2",
+        "Document Root: /var/www/html"
+    ]
+}
+
+TASK [Display security settings] ***********************************************
+ok: [node1] => {
+    "msg": [
+        "SSH Port: 22",
+        "Root Login Disabled: True",
+        "Password Auth Disabled: False"
+    ]
+}
+
+TASK [Display monitoring settings] *********************************************
+ok: [node1] => {
+    "msg": [
+        "Monitoring Enabled: True",
+        "Check Interval: 60 seconds",
+        "Health Check: True"
+    ]
+}
+
+TASK [Display backup settings] *************************************************
+ok: [node1] => {
+    "msg": [
+        "Backup Enabled: True",
+        "Backup Hour: 2:00",
+        "Retention: 7 days",
+        "Priority: high",
+        "S3 Backup: True"
+    ]
+}
+
+TASK [Show which packages should be installed] *********************************
+ok: [node1] => {
+    "msg": [
+        "Common packages for all servers:",
+        [
+            "git",
+            "vim",
+            "htop"
+        ]
+    ]
+}
+
+TASK [Show web-specific packages (only for webservers)] ************************
+ok: [node1] => {
+    "msg": [
+        "Web server packages:",
+        [
+            "apache2",
+            "php",
+            "php-mysql",
+            "php-curl",
+            "php-xml",
+            "libapache2-mod-php"
+        ]
+    ]
+}
+
+TASK [Show custom host-specific setting] ***************************************
+ok: [node1] => {
+    "msg": "Custom setting for this host: node1-specific-value"
+}
+
+PLAY RECAP *********************************************************************
+node1                      : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
